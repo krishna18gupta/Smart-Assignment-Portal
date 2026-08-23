@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Assignment Portal — Final</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="brand"> <span class="logo">📘</span>
+      <div>
+        <h1>Online Assignment Portal</h1>
+        <p class="subtitle">Teacher & Student portal — demo (client-side)</p>
+      </div>
+    </div>
+    <div id="topControls" class="top-controls"> <button id="themeToggle" class="btn ghost">Dark</button> <span
+        id="welcomeText" class="welcome"></span> <button id="logoutBtn" class="btn ghost"
+        style="display:none">Logout</button> </div>
+  </header>
+  <main> <!-- AUTH AREA -->
+    <section id="authPane" class="panel active">
+      <div class="card auth-card">
+        <h2>Get Started</h2>
+        <div class="role-row"> <label><input type="radio" name="role" value="student" checked /> Student</label>
+          <label><input type="radio" name="role" value="teacher" /> Teacher</label> </div>
+        <div class="auth-grid"> <!-- Register -->
+          <div>
+            <h3>Register</h3>
+            <form id="registerForm">
+              <div id="teacherRegisterFields" style="display:none"> <label>Title <select id="teacherTitle">
+                    <option>Mr.</option>
+                    <option>Miss</option>
+                  </select> </label> <input id="regTeacherName" placeholder="Full name (e.g. Rahul Sharma)" /> <input
+                  id="regTeacherUsername" placeholder="Username (unique)" /> <input id="regTeacherSubject"
+                  placeholder="Subject (e.g. DS)" /> <input id="regTeacherPass" type="password"
+                  placeholder="Password" /> <input id="regTeacherConfirm" type="password"
+                  placeholder="Confirm password" /> </div>
+              <div id="studentRegisterFields"> <input id="regStudentName"
+                  placeholder="Full name (e.g. Krishna Gupta)" /> <input id="regStudentRoll"
+                  placeholder="Roll No (unique)" /> <input id="regStudentPass" type="password" placeholder="Password" />
+                <input id="regStudentConfirm" type="password" placeholder="Confirm password" /> </div> <button
+                type="submit" class="btn primary">Register</button>
+            </form>
+          </div> <!-- Login -->
+          <div>
+            <h3>Login</h3>
+            <form id="loginForm"> <input id="loginId" placeholder="Username / Roll No" required /> <input id="loginPass"
+                type="password" placeholder="Password" required /> <button type="submit"
+                class="btn primary">Login</button> </form>
+            <p class="note">Register first if you are new. Student uses Roll No as ID.</p>
+          </div>
+        </div>
+      </div>
+    </section> <!-- TEACHER DASHBOARD -->
+    <section id="teacherPane" class="panel">
+      <div class="panel-grid">
+        <div class="card">
+          <div class="pane-header">
+            <h2>Teacher Dashboard</h2>
+            <div class="small">Create assignment for your class & section</div>
+          </div>
+          <form id="assignmentForm" class="stack"> <!-- SUBJECT --> <label> Subject <select id="asgSubject" required>
+                <option value="" disabled selected>Select subject</option>
+                <option>COA</option>
+                <option>DATA STRUCTURE</option>
+                <option>MATHS</option>
+                <option>DSTL</option>
+                <option>PYTHON</option>
+                <option>TC</option>
+              </select> </label> <!-- CLASS --> <label> Class <select id="asgClass" required>
+                <option value="" disabled selected>Select class</option>
+                <option>CSE</option>
+                <option>CSE-AI</option>
+                <option>CSE-DS</option>
+                <option>CSE-AIML</option>
+              </select> </label> <!-- YEAR --> <label> Year <select id="asgYear" required>
+                <option value="" disabled selected>Select year</option>
+                <option>1st</option>
+                <option>2nd</option>
+                <option>3rd</option>
+                <option>4th</option>
+              </select> </label> <!-- SECTION --> <label> Section <select id="asgSection" required>
+                <option value="" disabled selected>Select section</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+              </select> </label> <label class="file-label">Attach file (question/notes) <input id="asgFile"
+                type="file" /> </label> <input id="asgDue" type="date" required />
+            <div class="row"> <button class="btn primary" type="submit">Create Assignment</button> <button
+                class="btn ghost" id="submissionReportBtn" type="button">Submission Report</button> <button
+                class="btn ghost" id="clearAllBtn" type="button">Clear Demo Data</button> </div>
+          </form>
+        </div> <!-- removed teacher notifications card as requested -->
+        <div class="card wide">
+          <h3>Submitted Assignments</h3>
+          <div class="controls"> <select id="filterClass">
+              <option value="">All Classes</option>
+            </select> <select id="filterSection">
+              <option value="">All Sections</option>
+            </select> <select id="filterSubject">
+              <option value="">All Subjects</option>
+            </select> </div>
+          <div class="table-wrap">
+            <table id="subTable">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll</th>
+                  <th>Class</th>
+                  <th>Subject</th>
+                  <th>File</th>
+                  <th>Similarity</th>
+                  <th>Grade</th>
+                  <th>Feedback</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section> <!-- STUDENT DASHBOARD -->
+    <section id="studentPane" class="panel">
+      <div class="panel-grid">
+        <div class="card" style="grid-column:1/-1">
+          <div class="pane-header">
+            <h2>Student Dashboard</h2>
+            <div class="small">Submit your assignment & view grades</div>
+          </div>
+          <div id="studentNotificationArea" style="margin-bottom:12px">
+            <h4>Notifications</h4>
+            <div id="studentNotifications"></div>
+          </div>
+          <div>
+            <h4>Available Assignments</h4> <!-- assignments will be grouped by subject here -->
+            <div id="studentAssignmentsContainer"></div>
+          </div>
+          <div style="margin-top:14px">
+            <h4>Submit Assignment</h4>
+            <form id="submissionForm" class="stack"> <input id="subStudentName" placeholder="Your name" readonly />
+              <input id="subRoll" placeholder="Roll No" readonly /> <select id="subAssignmentSelect" required></select>
+              <label class="file-label">Choose file to submit <input id="subFile" type="file" required /> </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px"> <input type="checkbox"
+                  id="subHideAfter" /> Remove assignment after submission (hide for me) </label>
+              <div class="row"> <button class="btn primary" type="submit">Submit</button> <button class="btn ghost"
+                  id="viewCompletedBtn" type="button">View Completed</button> </div>
+            </form>
+          </div>
+        </div>
+        <div class="card wide">
+          <h3>My Grades & Feedback</h3>
+          <div class="table-wrap">
+            <table id="gradesTable">
+              <thead>
+                <tr>
+                  <th>Assignment (Subject)</th>
+                  <th>Grade</th>
+                  <th>Feedback</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer> <small>Demo • Client-side only • Keep data local (localStorage)</small> </footer>
+  <!-- modal for viewing submission details -->
+  <div id="submissionModal"
+    style="display:none; position:fixed; inset:0; align-items:center; justify-content:center; background:rgba(2,6,23,0.5); z-index:9999;">
+    <div
+      style="background:white; border-radius:12px; padding:18px; width:min(720px, 96%); max-height:80vh; overflow:auto; box-shadow:0 20px 60px rgba(2,6,23,0.4);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="modalTitle" style="margin:0">Submission Details</h3> <button id="modalClose"
+          class="btn ghost">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+  <script> // small helper left in the HTML scope for convenience function toggleTheme() { document.body.classList.toggle("dark-mode"); const isDark = document.body.classList.contains('dark-mode'); localStorage.setItem('theme', isDark ? 'dark' : 'light'); document.getElementById('themeToggle').innerText = isDark ? 'Light' : 'Dark'; } </script>
+</body>
+
+</html>
